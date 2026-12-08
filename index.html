@@ -160,7 +160,7 @@ table.rt tr:last-child td{border-bottom:0}
 const DAYS = [
  {name:"Full", ex:[
  {n:"Neck Extension / Flexion",free:1,blk:"0",a:[],warm:"0-1",sets:1,r:[6,6],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Girdi yok. Her iki yönde (ekstansiyon ve fleksiyon) 6 tekrar. Hafif yük, yavaş ve kontrollü, ağrı varsa bırak."},
- {n:"Cable Shoulder Front Raise",blk:"2a",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Ön omuz için kablo front raise. Alçak makara, kollar önde omuz hizasına kadar kaldır, dirsek hafif bükük, sallanma yok. Kontrollü indir."},
+ {n:"Cable Shoulder Front Raise",mk:"15",blk:"2a",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Ön omuz için kablo front raise. Alçak makara, kollar önde omuz hizasına kadar kaldır, dirsek hafif bükük, sallanma yok. Kontrollü indir."},
  {n:"Bayesian Cable Curl",mk:"14",ang:"kol gövdenin arkasında",blk:"2b",a:[],cuff:1,warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Alçak makara, makaraya sırtını dön, bir adım öne çık; kol gövdenin arkasında başlar (long head'de derin esneme), kablo sayesinde tüm ROM boyunca gerginlik kesilmez."},
  {n:"High-Cable Lateral Raise",mk:"15",blk:"3a",a:[],cuff:1,warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Kabloya yan dur, uzak kolla çek. Alttan başlayınca da gerilim var (uzun kas boyu). Bilek cuff'ı kullanabilirsin. Dirsek hafif bükülü, omuz hizasına kadar kaldır, sallanma yok. Her iki kolda aynı tekrar, zayıf kolla başla."},
  {n:"Cable Preacher Curl",ds:1,ang:"60° sehpa",blk:"3b",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:"2 Drop Set (~%25)",rest:90,t:"i",note:"Preacher (scott) sehpasına yasla, supine (avuç yukarı) tutuş, kontrollü tekrar. Sehpa sayesinde drop set'te de form bozulmaz."},
@@ -175,7 +175,7 @@ const DAYS = [
  {n:"Lying Leg Curl",blk:"8a",a:[],warm:"1-2",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:"Lengthened Partials",rest:90,t:"i",note:"Makineyi altta en büyük esnemeyi alacak şekilde ayarla. Kalçanın kalkmasına izin verme."},
  {n:"Kelso Shrug (Chest-Supported)",ang:"40° bench, yüzüstü",blk:"9a",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Orta trapez ve rhomboid için yatay shrug. Göğsün destekli bench'te, kollar aşağı sarkar. Dirsekleri bükmeden sadece kürek kemiklerini birbirine yaklaştır, üstte sık, kontrollü indir. Omuzları kulağa kaldırma."},
  {n:"Seated Hip Abduction (Leaning Forward)",ang:"gövde öne eğik",blk:"9b",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Makinede otur, gövdeni öne eğ (kalça fleksiyonda): üst glute max ve glute medius. Yavaş aç, dışta 1 sn sık, kontrollü kapat."},
- {n:"Wrist Extension / Curl",free:1,blk:"11a",a:[],warm:"0-1",sets:1,r:[6,6],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Girdi yok. Tek seferde 6 tekrar hedefle. Ağırlık olsa da olmasa da fark etmez; gerekirse plaka veya kendi elinle direnç uygula, 6. tekrar zor olsun."},
+ {n:"Cable Wrist Curl",blk:"11a",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Ön kol fleksörleri: ön kolu bench veya dize yasla, bilek avuç yukarı. Akıcı ve kontrollü, altta tam esneme, üstte sık."},
  {n:"Cable Reverse Curl",mk:"18",blk:"11b",a:[],warm:"0-1",sets:1,r:[5,9],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Üst yarı reverse curl (brachioradialis): pronasyon (avuç aşağı) tutuşla, dirsek kıvrımının üst yarısında çalış, bilekler düz."},
  ]},
 ];
@@ -274,7 +274,7 @@ function suggest(i,j,k,E){
   const last=hist[0], prev=hist[1], prev2=hist[2], top=E.r[1], inc = E.t==="c"?S.cfg.incC:S.cfg.incI;
   if(last.reps<E.r[0]){
     // aralığın altında kaldıysa: bir basamak düşür (videodaki küçük reset mantığı)
-    const nk=Math.max(0,roundTo(last.kg-inc,S.cfg.round||0.5));
+    const nk=Math.max(0,roundTo(last.kg-inc,Math.min(S.cfg.round||0.5,inc)));
     return {kg:nk, why:`Geçen seans ${last.kg} kg × ${last.reps} – ${E.r[0]} tekrarın altında kaldın, ${inc} kg düşür ve ${top} tekrara çık`, prev:last.kg, prevReps:last.reps};
   }
   if(last.reps>=top){
