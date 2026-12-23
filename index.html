@@ -176,6 +176,7 @@ const DAYS = [
  {n:"Lying Leg Curl",blk:"8a",a:[],warm:"1-2",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:"Lengthened Partials",rest:90,t:"i",note:"Makineyi altta en büyük esnemeyi alacak şekilde ayarla. Kalçanın kalkmasına izin verme."},
  {n:"Cable Reverse Curl",mk:"18",blk:"11b",a:[],warm:"0-1",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Üst yarı reverse curl (brachioradialis): pronasyon (avuç aşağı) tutuşla, dirsek kıvrımının üst yarısında çalış, bilekler düz."},
  {n:"Kelso Shrug (Chest-Supported)",ang:"40° bench, yüzüstü",blk:"9a",a:[],warm:"0-1",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Orta trapez ve rhomboid için yatay shrug. Göğsün destekli bench'te, kollar aşağı sarkar. Dirsekleri bükmeden sadece kürek kemiklerini birbirine yaklaştır, üstte sık, kontrollü indir. Omuzları kulağa kaldırma."},
+ {n:"Cable Supination",blk:"11c",a:[],cuff:1,warm:"0-1",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Biceps'in supinasyon işlevi için. Alçak makaraya yan dur, tutamak (veya cuff) elde. Dirsek 90° bükülü ve gövdene yapışık, üst kol hareket etmez. Avuç aşağıdan başla, sadece ön kolu çevirerek avucu yukarı döndür, üstte sık, kontrollü geri dön. Her iki kolda aynı tekrar, zayıf kolla başla."},
  {n:"45° Hip Extension",ang:"45° sehpa",blk:"12",a:[],warm:"0-1",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:120,t:"i",note:"Hamstring için. Ped kalça kıvrımının hemen altında, dizler düze yakın. Hareket sadece kalçadan, bel düz ve sabit. Altta hamstring'de güçlü gerilme hissedene kadar in, en dibe sarkma. Üstte gövde bacaklarla tam düz çizgiye gelmeden hemen önce dur, glute sıkma, geriye kavis yapma. Ağırlıksız başla (kg'ye 0 yaz), sonra plakayı göğsünde tut. Belde ağrı veya bacağa vuran his olursa bırak."},
  {n:"Cable Wrist Curl",blk:"11a",a:[],warm:"0-1",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:90,t:"i",note:"Ön kol fleksörleri: ön kolu bench veya dize yasla, bilek avuç yukarı. Akıcı ve kontrollü, altta tam esneme, üstte sık."},
  {n:"Single-Leg Leg Press",blk:"13",a:[],warm:"1-2",sets:1,r:[4,10],rirI:[1],rirN:[1],tech:null,rest:120,t:"i",note:"TEK BACAK. Quad (vastuslar), adductor magnus ve glute. Ayak platformun ortasında, sırt ve kalça pede tam yaslı. Kalçan pedden kalkmadan inebildiğin kadar derin in, alttan kontrollü it, üstte dizi kilitleme. Her iki bacakta aynı tekrar, zayıf bacakla başla."},
@@ -252,7 +253,7 @@ function schedule(){
   return out;
 }
 const LAYOUT=`Full body: seçili kas bölgeleri için 1 hareket, 1 set, 4-10 tekrar, RIR 1. Bir gün arayla, haftada 3-4 kez.
-Sıralama: hip abduction ve boyun (en başta), omuz, biceps, göğüs ve sırt, triceps, quad, hamstring, ön kol ve orta sırt. Hip extension ve leg press en sonda.
+Sıralama: hip abduction ve boyun (en başta), omuz, biceps, göğüs ve sırt, triceps, quad, hamstring, ön kol, orta sırt ve supinasyon. Hip extension ve leg press en sonda.
 Aynı bölgeyi art arda çalıştırıyorsan 3-5 dk dinlen.`;
 const fmt = s=>{ const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short",weekday:"short"}); };
 const fs = s=>{ const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("tr-TR",{day:"numeric",month:"short"}); };
